@@ -25,116 +25,71 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 ## API Endpoints
 
 | Method | Endpoint | Auth | Description |
-
 | :--- | :--- | :--- | :--- |
-
 | `POST` | `/api/register` | Public | Register a new user account |
-
 | `POST` | `/api/login` | Public | Authenticate user and receive a JWT |
-
 | `GET` | `/api/me` | Bearer | Get the currently authenticated user's profile and role |
-
 | `GET` | `/api/tickets/stats` | Bearer | Get ticket counts grouped by status |
-
 | `GET` | `/api/tickets` | Bearer | List tickets with `search`, `priority`, `status`, and `page` query params |
-
 | `POST` | `/api/tickets` | Bearer | Create a new support ticket (`title`, `description`, `priority`) |
-
 | `GET` | `/api/tickets/:id` | Bearer | Get details of a specific ticket |
-
 | `PATCH` | `/api/tickets/:id/status` | Admin | Update a ticket's status (`open`, `in_progress`, `closed`) |
-
 | `DELETE` | `/api/tickets/:id` | Admin | Delete a ticket and its associated comments |
-
 | `GET` | `/api/tickets/:id/comments` | Bearer | List all comments for a specific ticket |
-
 | `POST` | `/api/tickets/:id/comments` | Bearer | Add a comment to an active ticket |
 
 ## Setup & Installation
 
 1. Clone the repository:
-
    ```bash
-
    git clone https://github.com/mrtkcetin/nodejs-react-helpdesk-app.git
-
    cd nodejs-react-helpdesk-app
-
    ```
 
 2. Create a MySQL database and import `server/database.sql` (includes schema and sample seed data).
 
 3. Configure and start the backend:
-
    ```bash
-
    cd server
-
    npm install
-
    ```
 
    Create a `.env` file in `server/` (see `server/.env.example`):
 
    ```env
-
    PORT=3000
-
    DB_HOST=localhost
-
    DB_USER=root
-
    DB_PASS=your_password
-
    DB_NAME=your_database
-
    JWT_SECRET=your_jwt_secret
-
    ```
 
    Start the server:
-
    ```bash
-
    npm run dev
-
    ```
 
 4. Configure and start the frontend:
-
    ```bash
-
    cd ../client
-
    npm install
-
    ```
 
    Create a `.env` file in `client/` (see `client/.env.example`):
-
    ```env
-
    VITE_API_URL=http://localhost:3000
-
    ```
-
+   
    Start the dev server:
-
    ```bash
-
    npm run dev
-
    ```
 
-5. **Admin Role Setup (Optional):**
-
-   Register a new account via the UI, then promote it to admin in MySQL to test admin-only features (status updates, ticket deletion, viewing all tickets):
-
-   ```sql
-
-   UPDATE users SET role = 'admin' WHERE username = 'your_username';
-
-   ```
+5. **Demo Accounts:**
+   `server/database.sql` comes pre-seeded with two ready-to-use accounts so you can log in directly:
+   - **Admin:** `Mert` / `12341234`
+   - **User:** `Yigit` / `12341234`
 
 ## Screenshots
 <img width="3392" height="1204" alt="Screenshot 2026-12-18 043005" src="https://github.com/user-attachments/assets/d6665a9a-0af7-47d5-ad04-b8bf71b4f740" />
