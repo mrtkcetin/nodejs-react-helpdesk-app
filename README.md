@@ -1,14 +1,8 @@
 # Helpdesk Ticketing System
 
-
-
 A lightweight, full-stack helpdesk and support ticketing application built with **Node.js (Express)**, **MySQL**, and **React (Vite)** (styled with Pico.css). Built to demonstrate clean RESTful API design, role-based access control (RBAC), JWT authentication, dynamic filtering, and pagination with a minimal, responsive interface.
 
-
-
 ## Key Features
-
-
 
 - **JWT Authentication & Role-Based Access Control (RBAC):** Passwords hashed with `bcrypt`, stateless `Bearer` token authentication via Express middleware (`requireAuth`, `requireAdmin`), and role-scoped visibility (users manage their own tickets, while admins oversee and moderate all tickets).
 
@@ -22,21 +16,13 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 
 - **Clean React Frontend:** Centralized `fetch` API client with automatic Bearer token injection and `401` session expiration handling, built with a lightweight [Pico.css](https://picocss.com/) UI.
 
-
-
 ## Tech Stack
-
-
 
 - **Backend:** Node.js, Express, MySQL (`mysql2`), `jsonwebtoken`, `bcrypt`, `cors`, `dotenv`
 
 - **Frontend:** React (Vite), [Pico.css](https://picocss.com/)
 
-
-
 ## API Endpoints
-
-
 
 | Method | Endpoint | Auth | Description |
 
@@ -64,11 +50,7 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 
 | `POST` | `/api/tickets/:id/comments` | Bearer | Add a comment to an active ticket |
 
-
-
 ## Setup & Installation
-
-
 
 1. Clone the repository:
 
@@ -80,11 +62,7 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 
    ```
 
-
-
 2. Create a MySQL database and import `server/database.sql` (includes schema and sample seed data).
-
-
 
 3. Configure and start the backend:
 
@@ -122,8 +100,6 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 
    ```
 
-
-
 4. Configure and start the frontend:
 
    ```bash
@@ -150,8 +126,6 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 
    ```
 
-
-
 5. **Admin Role Setup (Optional):**
 
    Register a new account via the UI, then promote it to admin in MySQL to test admin-only features (status updates, ticket deletion, viewing all tickets):
@@ -162,6 +136,7 @@ A lightweight, full-stack helpdesk and support ticketing application built with 
 
    ```
 
-
-
 ## Screenshots
+<img width="3392" height="1204" alt="Screenshot 2026-12-18 043005" src="https://github.com/user-attachments/assets/d6665a9a-0af7-47d5-ad04-b8bf71b4f740" />
+<img width="1051" height="949" alt="Screenshot 2026-12-18 043040" src="https://github.com/user-attachments/assets/d1d2b0e1-db3a-46de-b3b2-3d1753d4cf13" />
+<img width="996" height="705" alt="Screenshot 2026-12-18 043139" src="https://github.com/user-attachments/assets/f1c8de30-ff96-4ae6-ba83-b612f4ef25f7" />
